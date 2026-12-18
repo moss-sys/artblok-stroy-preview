@@ -12,24 +12,24 @@
 <meta property="og:title" content="АртБлок-Строй — бетонные блоки для заборов">
 <meta property="og:description" content="Выберите блоки для столбов и пролётов, посмотрите забор в 3D и рассчитайте стоимость. Великий Новгород и Панковка.">
 <meta property="og:url" content="https://moss-sys.github.io/artblok-stroy-preview/">
-<meta property="og:image" content="https://moss-sys.github.io/artblok-stroy-preview/images/fence.jpg">
+<meta property="og:image" content="https://moss-sys.github.io/artblok-stroy-preview/images/skala-405.jpg">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1881">
-<meta property="og:image:height" content="836">
-<meta property="og:image:alt" content="Забор с бетонными столбами и горизонтальными металлическими секциями">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="logo.svg">
+<meta property="og:image:width" content="678">
+<meta property="og:image:height" content="678">
+<meta property="og:image:alt" content="Забор из блоков «Скала» с коричневым металлическим штакетником">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="artblok-stroy.svg" type="image/svg+xml" sizes="any">
 <link rel="preload" href="fonts/montserrat-v26-cyrillic_latin-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="storefront.v3.css">
-<link rel="stylesheet" href="calculator.v4.css">
+<link rel="stylesheet" href="storefront.v3.css?v=vk405">
+<link rel="stylesheet" href="calculator.v4.css?v=vk405">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"АртБлок-Строй","telephone":["+79119856257","+79117673720"],"email":"ses2906@mail.ru","address":{"@type":"PostalAddress","streetAddress":"ул. Строительная, 17","addressLocality":"Панковка","addressRegion":"Новгородская область","addressCountry":"RU"},"sameAs":["https://vk.ru/artblok_stroy","https://yandex.ru/maps/org/artblok_stroy/193979946365/"]}
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"АртБлок-Строй","logo":"https://moss-sys.github.io/artblok-stroy-preview/artblok-stroy.svg","image":"https://moss-sys.github.io/artblok-stroy-preview/images/skala-405.jpg","telephone":["+79119856257","+79117673720"],"email":"ses2906@mail.ru","address":{"@type":"PostalAddress","streetAddress":"ул. Строительная, 17","addressLocality":"Панковка","addressRegion":"Новгородская область","addressCountry":"RU"},"sameAs":["https://vk.ru/artblok_stroy","https://yandex.ru/maps/org/artblok_stroy/193979946365/"]}
 </script>
 <script defer src="products.js"></script>
 <script defer src="masonry.v5.js"></script>
 <script>if(location.protocol==='file:')document.write('<script src="offline.v5.js"><\/script>')</script>
 <script defer src="tower.v5.js"></script>
-<script defer src="storefront.v5.js"></script>
+<script defer src="storefront.v5.js?v=vk405"></script>
 </head>
 <body id="top">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
@@ -52,7 +52,10 @@
 <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol></svg>
 <header><div class="wrap bar">
-<a class="brand" href="#top"><img src="logo.svg" width="44" height="46" alt="">АртБлок-Строй</a>
+<a class="brand" href="#top" aria-label="АртБлок-Строй, на главную">
+<img src="artblok-stroy.svg" width="62" height="62" alt="АртБлок-Строй">
+<svg class="brandName" aria-hidden="true" viewBox="0 0 184 42"><text x="2" y="34" textLength="180" lengthAdjust="spacingAndGlyphs">АРТБЛОК-СТРОЙ</text></svg>
+</a>
 <nav id="nav" aria-label="Разделы сайта">
 <a href="#catalog">Каталог</a><a href="#calc">Калькулятор</a><a href="#gallery">Наши работы</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a>
 </nav>
@@ -63,7 +66,10 @@
 </div></div></header>
 <main>
 <section class="hero">
-<img class="heroImage" src="images/fence.jpg" alt="Визуализация забора с серыми столбами и горизонтальными металлическими секциями" fetchpriority="high">
+<button type="button" id="viewHero" aria-label="Открыть фотографию забора из блоков «Скала»" aria-haspopup="dialog">
+  <img class="heroImage" src="images/skala-405.jpg" width="678" height="678" alt="Столбы и цоколь из блоков «Скала» с коричневым металлическим штакетником" fetchpriority="high">
+  <span class="heroCaption">Блок «Скала» <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+</button>
 <div class="wrap intro">
 <div class="lead">
 <a class="location" href="#contacts"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Великий Новгород <span>·</span> Панковка</a>
@@ -75,7 +81,6 @@
 </div></div>
 <div class="heroFoot">
 <div class="benefits"><span><svg class="icon" aria-hidden="true"><use href="#i-factory"/></svg>Своё производство</span><span><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>7 фактур</span><span><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg>От 380 ₽ за блок</span></div>
-<button id="viewHero" aria-label="Открыть визуализацию забора">Визуализация <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
 </div></div>
 </section>
 <section class="wrap section" id="catalog">
@@ -357,7 +362,10 @@
 <div><span>Производство</span><p>Новгородская область, пгт Панковка,<br>ул. Строительная, 17</p><a class="smallLink" href="https://yandex.ru/maps/org/artblok_stroy/193979946365/" target="_blank" rel="noopener">Показать на карте</a></div>
 <div><span>Написать нам</span><a href="mailto:ses2906@mail.ru">ses2906@mail.ru</a><a class="smallLink" href="https://vk.me/artblok_stroy" target="_blank" rel="noopener">Сообщения ВКонтакте</a></div>
 </div>
-<div class="last"><a class="brand" href="#top"><img src="logo.svg" width="44" height="46" alt="">АртБлок-Строй</a><a href="https://vk.ru/artblok_stroy" target="_blank" rel="noopener">АртБлок-Строй ВКонтакте</a></div>
+<div class="last"><a class="brand" href="#top" aria-label="АртБлок-Строй, на главную">
+<img src="artblok-stroy.svg" width="62" height="62" alt="АртБлок-Строй">
+<svg class="brandName" aria-hidden="true" viewBox="0 0 184 42"><text x="2" y="34" textLength="180" lengthAdjust="spacingAndGlyphs">АРТБЛОК-СТРОЙ</text></svg>
+</a><a href="https://vk.ru/artblok_stroy" target="_blank" rel="noopener">АртБлок-Строй ВКонтакте</a></div>
 </div>
 </footer>
 <dialog id="detail" aria-labelledby="productTitle"><button class="close" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button><div id="product"></div></dialog>

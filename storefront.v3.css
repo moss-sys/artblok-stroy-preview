@@ -2,7 +2,7 @@
 @font-face{font-family:Montserrat;font-weight:600;font-display:swap;src:url(fonts/montserrat-v26-cyrillic_latin-600.woff2) format("woff2")}
 @font-face{font-family:Montserrat;font-weight:700;font-display:swap;src:url(fonts/montserrat-v26-cyrillic_latin-700.woff2) format("woff2")}
 @font-face{font-family:Montserrat;font-weight:800;font-display:swap;src:url(fonts/montserrat-v26-cyrillic_latin-800.woff2) format("woff2")}
-:root{--accent:#ff671f;--ink:#1b1e20;--muted:#585e61;--soft:#f4f5f5;--border:#dedfe0;scroll-behavior:smooth;scroll-padding-top:12px}
+:root{--accent:#926254;--accent-deep:#754839;--accent-light:#efbca5;--focus:#b77960;--tint:#f8f2ef;--ink:#1c1b1a;--muted:#5e5b59;--soft:#f5f5f4;--border:#e0dedd;scroll-behavior:smooth;scroll-padding-top:12px}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);font:500 1rem/1.55 Montserrat,Arial,sans-serif}
 body:has(dialog[open]){overflow:hidden}
@@ -11,39 +11,50 @@ a{text-decoration:none;color:inherit}
 button,input,textarea,select{font:inherit;color:inherit}
 button{border:none;background:none;cursor:pointer;padding:0}
 a,button{transition:color .18s,background-color .18s,border-color .18s,box-shadow .18s}
-:focus-visible{outline:3px solid #3999e9;outline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 [hidden],.defs{display:none!important}
 img{display:block;max-width:100%}
 .icon{display:inline-block;width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .wrap{width:min(88%,1300px);margin-inline:auto}
-.bar,.brand,nav,.quick,.phone,.location,.actions,.btn,.heroFoot,.benefits,.benefits span,#viewHero,.sectionHead,.filters,.last,.textLink,.delivery h3,.lightControls{display:flex;align-items:center}
+.bar,.brand,nav,.quick,.phone,.location,.actions,.btn,.heroFoot,.benefits,.benefits span,.heroCaption,.sectionHead,.filters,.last,.textLink,.delivery h3,.lightControls{display:flex;align-items:center}
 header{background:#fff;position:relative;z-index:5}
 .bar{height:84px;justify-content:space-between;gap:16px}
-.brand{font-weight:800;font-size:clamp(1.16rem,1.58vw,1.47rem);letter-spacing:-.055em;gap:11px;white-space:nowrap}
-.brand img{width:clamp(36px,3vw,46px);height:auto}
+.brand{gap:11px;flex:none;color:#10100f}
+.brand img{width:clamp(54px,4.6vw,64px);height:auto}
+.brandName{width:clamp(156px,13vw,182px);height:auto;fill:currentColor;font:700 36px "DIN Condensed","Arial Narrow",Arial,sans-serif}
+footer .brand{color:#fff}
+footer .brand img{border-radius:8px}
 nav{gap:clamp(16px,2.1vw,38px);font-size:.92rem;font-weight:600;letter-spacing:-.02em}
-nav a:hover,.phone:hover,.last>a:hover,footer a:hover,.textLink:hover,p a:hover,.location:hover,#viewHero:hover{color:var(--accent)}
+nav a:hover,.phone:hover,.textLink:hover,p a:hover{color:var(--accent-deep)}
+footer a:hover,.last>a:hover,.location:hover{color:var(--accent-light)}
 .quick{gap:20px}
 .phone{gap:9px;white-space:nowrap;font-size:1.05rem;font-weight:700;letter-spacing:-.028em}
-.phone .icon{color:#f35e14;stroke-width:2.1;width:20px}
-.vk{display:grid;place-items:center;background:#0879f9;width:36px;height:36px;border-radius:11px;color:white}
-.vk:hover{background:#005bc2}
+.phone .icon{color:var(--accent);stroke-width:2.1;width:20px}
+.vk{display:grid;place-items:center;background:var(--ink);width:36px;height:36px;border-radius:11px;color:white}
+.vk:hover{background:var(--accent)}
 .vk .icon{width:28px;height:28px}
 #menu{display:none}
-.hero{background:#20231f;color:white;position:relative;isolation:isolate}
-.heroImage,.hero:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.heroImage{object-position:69% 35%}
-.hero:after{content:'';z-index:-1;background:linear-gradient(90deg,rgba(9,13,14,.84),rgba(12,16,16,.63) 34%,rgba(16,18,18,.06) 69%,transparent),linear-gradient(0deg,#090b0c9e,transparent 26%)}
-.intro{min-height:clamp(555px,43vw,700px);display:flex;flex-direction:column}
-.lead{margin-block:auto;padding:clamp(56px,5vw,86px) 0}
+/* The square photograph is always top-aligned so the post cap stays visible. */
+.hero{--back:#191715;background:var(--back);color:white;position:relative;isolation:isolate}
+#viewHero{position:absolute;inset:0 0 0 auto;width:min(60%,886px);height:100%;cursor:zoom-in;overflow:hidden}
+#viewHero:focus-visible{outline-offset:-4px;outline-color:var(--accent-light)}
+.heroImage,#viewHero:after{position:absolute;inset:0;width:100%;height:100%}
+.heroImage{object-fit:cover;object-position:85% top;left:1px;width:calc(100% - 1px)}
+#viewHero:after{content:'';background:linear-gradient(90deg,var(--back) 2px,rgba(25,23,21,.78) 13%,rgba(25,23,21,.25) 35%,transparent 60%),linear-gradient(0deg,#100f0e78,transparent 23%)}
+.heroCaption{position:absolute;z-index:1;right:6%;bottom:32px;gap:10px;font-size:.875rem;line-height:1.35;font-weight:600;letter-spacing:-.01em;color:white;background:#171514b8;border:1px solid #ffffff36;border-radius:8px;padding:10px 14px;transition:background .18s}
+#viewHero:hover .heroCaption{background:#161413e6}
+.heroCaption .icon{width:18px;height:18px}
+.intro{min-height:clamp(555px,43vw,700px);display:flex;flex-direction:column;position:relative;pointer-events:none}
+.lead{margin-block:auto;padding:clamp(56px,5vw,86px) 0;width:fit-content;max-width:100%;pointer-events:auto}
+.heroFoot .benefits{pointer-events:auto}
 .location{width:fit-content;font-size:.95rem;font-weight:600;gap:9px}
-.location .icon{stroke:var(--accent);stroke-width:2.3;width:20px}
+.location .icon{stroke:var(--accent-light);stroke-width:2.3;width:20px}
 h1{font-size:clamp(3.35rem,5.25vw,5.4rem);line-height:1.025;letter-spacing:-.054em;margin:24px 0 22px;font-weight:700}
 .lead p{font-size:clamp(1.05rem,1.39vw,1.32rem);line-height:1.5;color:#f5f5f5;letter-spacing:-.012em}
 .actions{gap:14px;flex-wrap:wrap}
 .lead .actions{margin-top:33px}
-.btn{display:inline-flex;justify-content:center;gap:10px;min-height:54px;padding:14px 24px;border:1px solid transparent;border-radius:9px;font-weight:700;letter-spacing:-.016em;line-height:1.3;background:var(--accent);color:#171717}
-.btn:hover{background:#ff843e}
+.btn{display:inline-flex;justify-content:center;gap:10px;min-height:54px;padding:14px 24px;border:1px solid transparent;border-radius:9px;font-weight:700;letter-spacing:-.016em;line-height:1.3;background:var(--accent);color:white}
+.btn:hover{background:var(--accent-deep)}
 .btn.outline{color:#fff;border-color:#fff9;background:#15151530;backdrop-filter:blur(6px)}
 .btn.outline:hover{background:#fff;color:var(--ink)}
 .dark{background:var(--ink);color:#fff}
@@ -53,8 +64,7 @@ h1{font-size:clamp(3.35rem,5.25vw,5.4rem);line-height:1.025;letter-spacing:-.054
 .benefits span{gap:12px;line-height:1.3}
 .benefits span+span{border-left:1px solid #ffffff50;padding-left:28px;margin-left:28px}
 .benefits .icon,.delivery .icon{width:28px;height:28px;color:var(--accent);stroke-width:1.65}
-#viewHero{font-size:.8rem;color:#fff;gap:10px;text-shadow:0 1px 5px #000}
-#viewHero .icon{width:19px}
+.benefits .icon{color:var(--accent-light)}
 .section{padding-block:78px}
 #catalog{padding-top:60px}
 h2{font-size:clamp(2rem,3.1vw,3rem);letter-spacing:-.045em;line-height:1.15}
@@ -78,7 +88,7 @@ h3{font-size:1.35rem;line-height:1.25;letter-spacing:-.035em}
 .price{margin-top:auto;font-size:1.17rem;font-weight:700;width:100%;display:flex;align-items:center;justify-content:space-between}
 .price small{font-weight:500;font-size:.9rem;color:var(--muted)}
 .plus{display:grid;place-items:center;border-radius:50%;background:white;width:36px;height:36px;font:400 1.6rem/1 Arial}
-.card:hover .plus{background:var(--accent)}
+.card:hover .plus{background:var(--accent);color:white}
 .more{display:block;margin:28px auto 0;padding:14px 30px}
 .notice{font-size:.88rem;color:var(--muted);margin-top:24px}
 #catalog .notice{text-align:center}
@@ -102,7 +112,7 @@ select{appearance:none;padding-right:40px;background:white url("data:image/svg+x
 .gallery button:hover img{transform:scale(1.04)}
 .gallery .icon{position:absolute;right:13px;bottom:13px;color:white;background:#0007;padding:7px;border-radius:50%;width:36px;height:36px}
 .textLink{gap:8px;font-weight:600}
-.textLink .icon{width:30px;height:30px;color:#0879f9}
+.textLink .icon{width:30px;height:30px;color:var(--accent)}
 .delivery{grid-template-columns: .9fr 1.1fr;align-items:center}
 .delivery img{width:100%;height:410px;object-fit:cover;object-position:50% 62%;border-radius:14px}
 .delivery h3{margin:30px 0 10px;gap:12px}
@@ -135,15 +145,21 @@ dialog::backdrop{background:#0d1013b8;backdrop-filter:blur(5px)}
 .source{display:inline-block;margin-top:18px;font-size:.88rem}
 #lightbox{background:#17191a;color:white;width:fit-content;padding:0}
 #lightbox .close{color:var(--ink)}
-#big{max-height:76dvh;width:auto;max-width:92vw;object-fit:contain}
+#big{margin-inline:auto;max-height:76dvh;width:auto;max-width:92vw;object-fit:contain}
 .lightControls{justify-content:space-between;gap:12px;padding:10px 16px;text-align:center;font-size:.88rem}
 .lightControls button{font:400 2rem/1 Arial;width:44px;height:44px}
-#caption{margin:auto}
+#caption{margin:auto;line-height:1.45;max-width:41rem}
+#caption a{color:var(--accent-light);text-decoration:underline;text-underline-offset:.2em;white-space:nowrap}
 #request{width:min(92vw,610px)}
 #request p{margin:16px 0}
 textarea{resize:vertical;margin-bottom:14px}
 #copied{margin-top:12px}
 
+@media(min-width:2100px){
+ #viewHero{right:calc(50% - 1050px);width:920px}
+ #viewHero:after{background:linear-gradient(90deg,var(--back) 2px,transparent 52%,transparent 93%,var(--back)),linear-gradient(0deg,#100f0e78,transparent 23%)}
+ .heroCaption{right:10%}
+}
 @media(max-width:1250px){
  .wrap{width:91%}nav{gap:16px;font-size:.86rem}.quick{gap:12px}.phone{font-size:.96rem}
  .items{gap:14px}.card{padding:0 16px 18px}
@@ -156,7 +172,9 @@ textarea{resize:vertical;margin-bottom:14px}
  nav a{padding:12px 0;font-size:1rem}
  .bar{height:74px}.quick{gap:20px}
  .items{grid-template-columns:repeat(3,minmax(0,1fr))}
- .heroImage{object-position:62% 40%}
+ #viewHero{width:63%}
+ #viewHero:after{background:linear-gradient(90deg,var(--back) 2px,rgba(25,23,21,.75) 25%,transparent 74%),linear-gradient(0deg,#100f0ebf,transparent 28%)}
+ .heroCaption{right:7%;bottom:31px}
  .intro{min-height:520px}
  .benefits span+span{padding-left:16px;margin-left:16px}
  .delivery,.faq{gap:32px}
@@ -166,38 +184,43 @@ textarea{resize:vertical;margin-bottom:14px}
 }
 @media(max-width:840px){
  .heroFoot{padding-bottom:28px}.benefits{font-size:.82rem}.benefits .icon{width:22px}
- #viewHero{font-size:0;gap:0;padding:6px}
+ .heroCaption{font-size:0;gap:0;padding:11px;bottom:20px}
+ .heroCaption .icon{width:20px;height:20px}
  .items{grid-template-columns:repeat(2,minmax(0,1fr))}
  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,210px);gap:10px}
  .gallery button:first-child{grid-row:auto;grid-column:span 2}
  .delivery,.faq{grid-template-columns:1fr}
  .delivery img{height:320px}
  .contacts{grid-template-columns:1fr 1fr}
- .hero:after{background:linear-gradient(90deg,#090c0ee8,#0b0c0c80 60%,#1111),linear-gradient(0deg,#10101099,transparent 30%)}
+ #viewHero:after{background:linear-gradient(90deg,var(--back) 2px,rgba(25,23,21,.76) 36%,transparent 78%),linear-gradient(0deg,#100f0ed4,transparent 28%)}
+ h1{font-size:clamp(2.65rem,6.45vw,3.35rem)}
  .btn{font-size:.94rem;padding:13px 18px}
  #product{grid-template-columns:1fr;gap:22px}
  #detail{width:min(92vw,480px)}
  #product .render,#product img{max-height:210px}
 }
 @media(max-width:640px){
- .wrap{width:90%}.bar{height:68px;gap:6px}.brand{gap:7px;font-size:1.04rem}.brand img{width:32px}
+ .wrap{width:90%}.bar{height:68px;gap:6px}.brand{gap:7px}.brand img{width:45px}.brandName{width:clamp(124px,35vw,149px)}
  .quick{gap:12px}.phone span{display:none}.phone .icon{width:21px}.vk{width:31px;height:31px;border-radius:9px}
  #menu{width:27px}.vk .icon{width:24px}
- .heroImage{object-position:73% 50%}
- .hero:after{background:linear-gradient(90deg,#0b1014c7,#0b10145e),linear-gradient(0deg,#101010bc,transparent 65%)}
- .intro{min-height:560px}.lead{padding:54px 0 42px}.location{font-size:.85rem;gap:6px}
- h1{font-size:clamp(2rem,10.45vw,3.55rem);line-height:1.06;margin:23px 0 18px}
- .wide{display:none}.lead p{font-size:1rem;max-width:380px}.lead .actions{margin-top:27px}
+ .hero{--shot:clamp(238px,73vw,362px)}
+ .heroImage{left:0;width:100%}
+ #viewHero{inset:0 0 auto;width:100%;height:var(--shot)}
+ #viewHero:after{background:linear-gradient(180deg,transparent 46%,rgba(25,23,21,.24) 64%,rgba(25,23,21,.9) 91%,var(--back))}
+ .heroCaption{right:auto;left:5%;top:16px;bottom:auto;font-size:.78rem;gap:7px;padding:8px 11px}
+ .heroCaption .icon{width:16px;height:16px}
+ .intro{padding-top:calc(var(--shot) - 36px);min-height:0}
+ .lead{margin:0;width:100%;padding:0 0 32px}.location{font-size:.85rem;gap:6px}
+ h1{font-size:clamp(1.95rem,9.95vw,3.55rem);line-height:1.06;margin:16px 0}
+ .wide{display:none}.lead p{font-size:1rem;max-width:380px;text-wrap:balance}.lead .actions{margin-top:27px}
  .actions{display:grid;grid-template-columns:1fr;gap:10px}
  .btn{width:100%;min-height:50px}
  .benefits{width:100%;display:grid;grid-template-columns:1.25fr 1fr 1.2fr}
  .benefits span{flex-direction:column;text-align:center;gap:8px;font-size:.8rem;text-wrap:balance}
  .benefits span+span{padding-left:6px;margin-left:6px}
  .benefits .icon{height:25px;width:25px}
- .heroFoot{position:relative;padding-bottom:24px}
- #viewHero{position:absolute;bottom:calc(100% + 17px);right:0;font-size:.75rem;gap:5px;padding:0}
- #viewHero .icon{width:15px}
- .lead{padding-bottom:66px}
+ .heroFoot{border-top:1px solid #ffffff30;padding:22px 0 24px}
+ #lightbox .lightControls{font-size:.82rem;padding:10px 12px}
  .section,#catalog{padding-block:44px}
  h2{font-size:1.9rem}
  .filters{gap:6px;flex-wrap:nowrap}
@@ -257,6 +280,6 @@ textarea{resize:vertical;margin-bottom:14px}
 .detailLeft .switch{font-size:.875rem}
 .camera button{display:grid;place-items:center;background:white;width:44px;height:44px;border-radius:50%;border:1px solid #e6e7e8;font-size:1.25rem;font-weight:600}
 .camera .icon{width:18px;height:18px}
-.camera button:hover{color:#c53e00}
+.camera button:hover{color:var(--accent-deep)}
 .lionNote{font-size:.92rem;color:var(--muted)}
 @media(max-width:710px){.detailLeft .viewport{height:235px}}

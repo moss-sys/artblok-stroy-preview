@@ -177,8 +177,8 @@
 .num-control button:disabled{color:#b4b8b8}
 .num-control:focus-within,.option-fields select:focus,#model:focus-visible{
   outline:none;
-  border-color:#c64e17;
-  box-shadow:0 0 0 3px #ff671f30;
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px #92625430;
 }
 .num-control button:focus-visible{outline-offset:-4px}
 .num-control:has([aria-invalid]){border-color:#b33212}
@@ -233,9 +233,9 @@
   box-shadow:0 1px 3px #161a1940;
   transition:transform .2s ease;
 }
-.option-row input:checked+.rail{background-color:#ef580e}
+.option-row input:checked+.rail{background-color:var(--accent)}
 .option-row input:checked+.rail:after{transform:translateX(18px)}
-.option-row input:focus-visible+.rail{outline:3px solid #3999e9;outline-offset:3px}
+.option-row input:focus-visible+.rail{outline:3px solid var(--focus);outline-offset:3px}
 .option-fields{padding:0 0 20px}
 .option-fields select{padding-block:10px;min-height:48px}
 .option-fields p{margin-top:10px;line-height:1.45}
@@ -287,10 +287,10 @@
 .fence-total:has(.long-price) .cta-short{display:block}
 .fence-total:has(.long-price) #prepare{min-width:34%}
 @media(hover:hover){
-  #enlarge:hover,#play:hover{color:#b73c00;box-shadow:0 2px 6px #0001}
+  #enlarge:hover,#play:hover{color:var(--accent-deep);box-shadow:0 2px 6px #0001}
   #model:hover,.num-control:hover,.option-fields select:hover{border-color:#888e91}
-  .num-control button:enabled:hover{color:#b73c00;background:#fff2eb}
-  .option-row:hover .option-name,#showBill:enabled:hover{color:#ad3700}
+  .num-control button:enabled:hover{color:var(--accent-deep);background:var(--tint)}
+  .option-row:hover .option-name,#showBill:enabled:hover{color:var(--accent-deep)}
   #modelOptions button:hover{border-color:#979b9d}
 }
 
@@ -318,7 +318,7 @@
   line-height:1.35;
 }
 #modelOptions button[aria-pressed=true]{
-  background:#fff6f0;
+  background:var(--tint);
   border-color:var(--accent);
   box-shadow:inset 0 0 0 1px var(--accent);
 }
@@ -335,7 +335,7 @@
   border-radius:50%;
   background:var(--accent);
   padding:3px;
-  color:var(--ink);
+  color:white;
 }
 #modelOptions button[aria-pressed=true] .icon{display:block}
 #billDialog{width:min(92vw,510px)}
@@ -547,7 +547,7 @@
 }
 .order-modes label>span::first-letter{text-transform:uppercase}
 .order-modes input:checked+span{background:var(--ink);color:#fff}
-.order-modes input:focus-visible+span{outline:3px solid #3999e9;outline-offset:1px}
+.order-modes input:focus-visible+span{outline:3px solid var(--focus);outline-offset:1px}
 #modelOptions[data-kind=span]{grid-template-columns:repeat(2,minmax(0,1fr))}
 #modelsDialog:has([data-kind=span]){width:min(92vw,510px)}
 #spanFields{border-top:1px solid var(--border);padding-top:18px}
@@ -590,7 +590,7 @@
 #estimate.wide-sum .total{flex-wrap:wrap}
 @media(hover:hover){
   .order-modes input:not(:checked):hover+span{color:#151718;background:#e4e6e5}
-  #capAuto:enabled:hover,#switchMethod:hover{color:#ad3700}
+  #capAuto:enabled:hover,#switchMethod:hover{color:var(--accent-deep)}
 }
 @media(min-width:801px) and (max-width:1020px),(max-width:465px){
   .order-modes{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -638,7 +638,7 @@
 
 /* Keep the number between two full-height touch targets. */
 #lionOf{font-weight:500;color:var(--muted)}
-.num-control button:enabled:active{color:#8f2f00;background:#ffe4d5}
+.num-control button:enabled:active{color:var(--accent-deep);background:#e9d8d1}
 .num-control button{display:grid;place-items:center;padding:0}
 .num-control,.num-control input{min-width:0}
 .num-control input{width:0}

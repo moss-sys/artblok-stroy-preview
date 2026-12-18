@@ -562,10 +562,23 @@ const photos=[
 let active=0;
 function viewPhoto(i){
   active=i;
-  const [file,text]=i===-2?['642-0','Четырёхскатные крышки и блоки перед отправкой']:i<0?['fence','Визуализация забора']:photos[i];
-  $('big').src='images/'+file+'.jpg';
+  const hero=$('viewHero').querySelector('img');
+  const [src,text]=i===-1
+    ? [hero.currentSrc||hero.src,hero.alt]
+    : i===-2
+      ? ['images/642-0.jpg','Четырёхскатные крышки и блоки перед отправкой']
+      : ['images/'+photos[i][0]+'.jpg',photos[i][1]];
+  $('big').src=src;
   $('big').alt=text;
   $('caption').textContent=text;
+  if(i===-1){
+    const link=document.createElement('a');
+    link.href='https://vk.ru/wall-193988286_405';
+    link.target='_blank';
+    link.rel='noopener';
+    link.textContent='Фото из ВКонтакте';
+    $('caption').append(' · ',link);
+  }
   $('prev').hidden=$('next').hidden=i<0;
   if(!$('lightbox').open)$('lightbox').showModal();
 }
